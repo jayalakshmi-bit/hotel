@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | Blissful Adobes{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+
+        <h2 class="text-center mb-4">Create Your Guest Account</h2>
+    
+
+        <form action="{{ url_for('signup') }}" method="POST">
+
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="text" name="email" class="form-control"
+                       placeholder="Enter your Email" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control"
+                       placeholder="Create a secure password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="mt-4 text-center">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign in here</a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}

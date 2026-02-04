@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Booking | Blissful Abodes{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width:650px;">
+
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-4">
+
+            <div class="mb-3 text-center">
+                <h3 class="fw-bold">{{ name }}</h3>
+                <p class="text-muted mb-1">{{ location }}</p>
+                <span class="badge bg-success fs-6">₹ {{ price }}</span>
+            </div>
+
+            <hr>
+
+            <form method="POST" action="{{ url_for('confirm_booking') }}">
+
+                <input type="hidden" name="hotel_name" value="{{ name }}">
+                <input type="hidden" name="price" value="{{ price }}">
+
+                <div class="mb-3">
+                    <label class="form-label">Guest Name</label>
+                    <input type="text" name="guest_name" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" name="phone" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-3">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

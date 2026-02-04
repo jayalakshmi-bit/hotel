@@ -1,0 +1,60 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Blissful Adobes{% endblock %}</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Correct CSS path -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+    <div class="nav-brand">Blissful Adobes</div>
+
+    <!-- 3-dot menu -->
+    <div class="menu-wrapper">
+        <button class="menu-btn">⋮</button>
+
+        <div class="menu-dropdown">
+            <a href="/about">About</a>
+            <a href="/login">Login</a>
+            <a href="/signup">Signup</a>
+            <a href="/admin/login" class="admin">Admin Login</a>
+        </div>
+    </div>
+</div>
+
+
+    <!-- PAGE CONTENT -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Blissful Adobes. All rights reserved.</p>
+    </footer>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btn = document.querySelector(".menu-btn");
+        const menu = document.querySelector(".menu-dropdown");
+
+        btn.addEventListener("click", function () {
+            menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.style.display = "none";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome | Blissful Abodes{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>BLISSFUL ABODES – Your Perfect Stay</h1>
+        <p>Where comfort meets elegance, and every stay feels blissful.</p>
+
+        {% if not session.get('username') and not session.get('admin') %}
+        <div class="mt-4">
+            <a href="{{ url_for('login') }}" class="btn btn-primary">Guest Login</a>
+            <a href="{{ url_for('signup') }}" class="btn btn-secondary" style="margin-left: 1rem;">
+                Create Account
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>About Blissful Abodes</h3>
+            <p>
+                Blissful Abodes helps travelers discover premium hotels
+                and book stays effortlessly with complete confidence.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Why Choose Us</h3>
+            <ul>
+                <li>Handpicked stays for every budget</li>
+                <li>Live room availability</li>
+                <li>Safe and secure bookings</li>
+                <li>Trusted hotels with real photos</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>Effortless Reservations</h3>
+            <p>
+                Compare rooms, explore amenities,
+                and confirm your stay in just a few clicks.
+            </p>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section">
+        <h2>Find Your Stay</h2>
+
+        <form method="GET" action="{{ url_for('index') }}" class="filter-form">
+            <div class="filter-group">
+                <label>Location</label>
+                <select name="location">
+                    <option value="">All Locations</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Kochi">Kochi</option>
+                    <option value="Chennai">Chennai</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Sort by Price</label>
+                <select name="price">
+                    <option value="">Default</option>
+                    <option value="High">High to Low</option>
+                    <option value="Average">Low to High</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+        </form>
+    </section>
+
+    <!-- RECOMMENDED HOTELS -->
+    <section class="recommended-hotels">
+        <h2>Recommended Stays</h2>
+
+        <div class="hotel-grid">
+            {% for hotel in hotels %}
+            <div class="hotel-card">
+                <img src="{{ url_for('static', filename=hotel.image) }}"
+                     alt="{{ hotel.name }}"
+                     class="hotel-img">
+
+                <h3>{{ hotel.name }}</h3>
+                <p class="location">{{ hotel.location }}</p>
+                <p class="price">₹{{ hotel.price }} / night</p>
+                <p class="rating">⭐ {{ hotel.rating }} / 5</p>
+
+                <a href="{{ url_for('book_hotel', hotel_name=hotel.name) }}"
+                   class="book-btn">
+                    Book Now
+                </a>
+            </div>
+            {% else %}
+            <p style="text-align:center;">No hotels found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+
+<!-- =======================
+   HOTEL MODAL
+======================= -->
+<div id="hotelModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+    <div id="modalCaption"></div>
+</div>
+
+<!-- =======================
+   HOTEL MODAL SCRIPT
+======================= -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('hotelModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeBtn = document.getElementsByClassName('close')[0];
+
+    const hotelCards = document.querySelectorAll('.hotel-card img');
+
+    hotelCards.forEach(card => {
+      card.addEventListener('click', function() {
+          modal.style.display = "block";
+          modalImg.src = this.src;
+          modalCaption.innerHTML = this.closest('.hotel-card').querySelector('h3').innerText;
+      });
+    });
+
+    closeBtn.onclick = function() { 
+      modal.style.display = "none";
+    }
+
+    modal.onclick = function(e) {
+      if(e.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  });
+</script>
+{% endblock %}

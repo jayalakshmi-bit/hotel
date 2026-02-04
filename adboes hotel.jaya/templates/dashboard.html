@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Blissful Adobes{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Welcome Card -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h2 class="mb-2">Welcome</2>
+        <p class="text-muted">
+            You are successfully logged in.
+        </p>
+    </div>
+
+    <!-- Dashboard Actions -->
+    <div class="row g-4">
+
+        <!-- Book Hotel -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-3 shadow-sm">
+                <h5>🏨 Book a Stay</h5>
+                <p class="text-muted">Explore luxury hotels and book your perfect stay.</p>
+                <a href="#" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+
+        <!-- My Bookings -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-3 shadow-sm">
+                <h5>📋 My Bookings</h5>
+                <p class="text-muted">View your current and past reservations.</p>
+                <a href="#" class="btn btn-outline-primary">View Bookings</a>
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-3 shadow-sm">
+                <h5>👤 My Profile</h5>
+                <p class="text-muted">Manage your personal details.</p>
+                <a href="#" class="btn btn-outline-primary">Edit Profile</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Logout -->
+    <div class="text-center mt-5">
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">
+            Logout
+        </a>
+    </div>
+
+</div>
+{% endblock %}

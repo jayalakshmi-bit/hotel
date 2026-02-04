@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Blissful Adobes{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <h2 class="mb-4">👑 Admin Dashboard</h2>
+    <p class="text-muted">Welcome, {{ admin }}</p>
+
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm p-3">
+                <h5>Total Users</h5>
+                <h3>{{ total_users }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm p-3">
+                <h5>Total Bookings</h5>
+                <h3>{{ total_bookings }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Actions -->
+    <div class="card shadow-sm p-4">
+        <h5 class="mb-3">Admin Actions</h5>
+
+        
+
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-danger w-100">
+            🚪 Logout
+        </a>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,631 @@
+/* =======================
+   :ROOT VARIABLES
+======================= */
+:root {
+    --primary-color: #0f172a;
+    --primary-dark: #020617;
+    --secondary-color: #d4af37;  /* gold */
+
+    --success-color: #16a34a;
+    --danger-color: #b91c1c;
+    --info-color: #eab308;
+
+    --text-color: #111827;
+    --text-muted: #6b7280;
+
+    --bg-color: #f9fafb;
+    --white: #ffffff;
+    --border-color: #e5e7eb;
+
+    --shadow-sm: 0 6px 14px rgba(0,0,0,0.1);
+    --shadow-md: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* =======================
+   GLOBAL STYLES
+======================= */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+.navbar {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 0.75rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--white);
+    opacity: 1;
+}
+
+.nav-links .admin-link {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+}
+
+.nav-links .admin-link:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* =======================
+   HERO SECTION
+======================= */
+.hero {
+    text-align: center;
+    padding: 6rem 2rem;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("/static/images/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =======================
+   CONTAINERS & LAYOUT
+======================= */
+.container {
+    width: 100%;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* =======================
+   HOTEL GRID & CARDS
+======================= */
+.hotel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* exactly 2 columns on desktop */
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.hotel-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.hotel-card:hover {
+    transform: translateY(-6px);
+}
+
+.hotel-card img,
+.hotel-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.hotel-card h3 {
+    margin: 8px 0;
+}
+
+.location {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.price, .hotel-price {
+    font-weight: bold;
+    margin: 6px 0;
+    text-align: right;
+}
+
+.rating {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.book-btn,
+.hotel-card .btn,
+.btn-primary {
+    display: inline-block;
+    margin-top: auto;
+    padding: 12px 32px;
+    background: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    width: fit-content;
+    text-align: center;
+}
+
+.book-btn:hover,
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.hotel-card-horizontal {
+    display: grid;
+    grid-template-columns: 200px 1fr 180px;
+    gap: 20px;
+    background: var(--white);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+}
+
+.hotel-card-horizontal img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.hotel-details h3 {
+    margin-bottom: 5px;
+}
+
+/* =======================
+   FORMS
+======================= */
+.form-container {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    font-family: inherit;
+}
+
+.form-control:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* =======================
+   BUTTONS
+======================= */
+.btn {
+    display: inline-block;
+    font-weight: 500;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: 4px;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    color: var(--white);
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+.btn-danger {
+    color: var(--white);
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.btn-success {
+    color: var(--white);
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.btn-outline-info {
+    color: var(--info-color);
+    background-color: transparent;
+    border-color: var(--info-color);
+}
+
+.btn-outline-info:hover {
+    color: var(--white);
+    background-color: var(--info-color);
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+/* =======================
+   TABLES
+======================= */
+.table-responsive {
+    overflow-x: auto;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.table th,
+.table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table th {
+    background-color: #f1f3f5;
+    font-weight: 600;
+    color: var(--secondary-color);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+/* =======================
+   ALERTS & BADGES
+======================= */
+.alert {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    color: #0c5460;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    color: #856404;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25em 0.4em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+}
+
+.badge-success {
+    color: #fff;
+    background-color: var(--success-color);
+}
+
+/* =======================
+   SEARCH BAR
+======================= */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.search-bar input,
+.search-bar select {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+/* =======================
+   FEATURES CARDS
+======================= */
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid var(--primary-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.feature-card ul {
+    padding-left: 1.2rem;
+    margin-bottom: 0;
+}
+
+.feature-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* =======================
+   FOOTER
+======================= */
+.footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
+
+/* =======================
+   MENU DROPDOWN
+======================= */
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.menu-dropdown {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background: var(--primary-dark);
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    min-width: 160px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.menu-dropdown a {
+    padding: 12px 16px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.menu-dropdown a:hover {
+    background: #1e293b;
+}
+
+.menu-dropdown .admin {
+    color: #facc15;
+    font-weight: 600;
+}
+
+/* =======================
+   HOTEL MODAL POPUP
+======================= */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000; /* On top */
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8); /* Black with opacity */
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+    animation: zoom 0.3s;
+}
+
+#modalCaption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #fff;
+    padding: 10px 0;
+    font-size: 1.1rem;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close:hover {
+    color: #d4af37; /* gold */
+}
+
+@keyframes zoom {
+    from {transform: scale(0.7);}
+    to {transform: scale(1);}
+}
+
+/* Responsive for small screens */
+@media only screen and (max-width: 768px){
+    .modal-content { width: 95%; }
+    #modalCaption { width: 95%; font-size: 1rem; }
+}
+
+/* =======================
+   MEDIA QUERIES
+======================= */
+@media (max-width: 1024px) {
+    .hotel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .hotel-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .listing-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hotel-card-horizontal {
+        grid-template-columns: 1fr;
+    }
+}

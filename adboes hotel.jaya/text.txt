@@ -1,0 +1,11 @@
+Python dic
+
+{
+    key: value
+}
+
+
+{
+    mail:"user@gmail.com"
+    password:"123456789"
+}

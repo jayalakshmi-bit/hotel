@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}About | Blissful Adobes{% endblock %}
+
+{% block content %}
+<section class="about-page">
+    <div class="container">
+        <h1>About Blissful Adobes</h1>
+        <p>Welcome to <strong>Blissful Adobes</strong> — your destination for discovering premium hotels, luxury rooms, and unforgettable stays. We make booking comfort simple, secure, and stress-free.</p>
+
+        <div class="mission">
+            <h2>Our Mission</h2>
+            <p>Our mission is to help travelers find the perfect place to stay by offering carefully selected hotels, transparent pricing, and an easy-to-use booking experience.</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-section">
+                <h3>What We Offer</h3>
+                <ul>
+                    <li>Handpicked luxury hotels and resorts</li>
+                    <li>Real-time room availability</li>
+                    <li>Verified listings with authentic images</li>
+                    <li>Secure and reliable booking process</li>
+                </ul>
+            </div>
+
+            <div class="about-section">
+                <h3>Why Choose Blissful Adobes?</h3>
+                <ul>
+                    <li>Comfort-focused hotel selection</li>
+                    <li>Simple and elegant user experience</li>
+                    <li>Instant booking confirmation</li>
+                    <li>Trusted platform for stress-free stays</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="images-section">
+            <h2>Explore Our Stays</h2>
+            <div class="images-grid">
+                <img src="{{ url_for('static', filename='images/ourstay1.jpg') }}" alt="Luxury Hotel 1">
+                <img src="{{ url_for('static', filename='images/ourstay2.jpg') }}" alt="Luxury Hotel 2">
+                <img src="{{ url_for('static', filename='images/ourstay3.jpg') }}" alt="Luxury Hotel 3">
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h2>Meet Our Team</h2>
+            <p>Our dedicated team ensures every stay is comfortable and memorable. We carefully select hotels, verify listings, and provide 24/7 customer support.</p>
+            <div class="team-images">
+                <img src="{{ url_for('static', filename='images/team1.jpg') }}" alt="Team Member 1">
+                <img src="{{ url_for('static', filename='images/team2.jpg') }}" alt="Team Member 2">
+                <img src="{{ url_for('static', filename='images/team3.jpg') }}" alt="Team Member 3">
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.about-page {
+    padding: 4rem 2rem;
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.about-page h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    color: #254764;
+}
+
+.about-page h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #4aa0ac;
+}
+
+.about-content {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.about-section {
+    flex: 1 1 300px;
+}
+
+.about-section ul {
+    list-style: disc inside;
+}
+
+.images-section, .team-section {
+    margin-top: 3rem;
+}
+
+.images-grid, .team-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.images-grid img, .team-images img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.images-grid img:hover, .team-images img:hover {
+    transform: scale(1.05);
+}
+</style>
+{% endblock %}

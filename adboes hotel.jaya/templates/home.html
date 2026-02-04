@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- SEARCH BAR -->
+<div class="search-bar">
+    <input type="text" placeholder="City, Area or Property" value="Ahmedabad">
+    <input type="date">
+    <input type="date">
+    <select>
+        <option>1 Room, 2 Adults</option>
+        <option>2 Rooms, 4 Adults</option>
+    </select>
+    <button class="btn-primary">Search</button>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="listing-layout">
+
+    <!-- LEFT FILTERS -->
+    <aside class="filters">
+        <h3>Filters</h3>
+
+        <h4>Price per Night</h4>
+        <label><input type="checkbox"> ₹0 – ₹2000</label>
+        <label><input type="checkbox"> ₹2000 – ₹4500</label>
+        <label><input type="checkbox"> ₹4500 – ₹8000</label>
+
+        <h4>Guest Rating</h4>
+        <label><input type="checkbox"> Excellent (4.5+)</label>
+        <label><input type="checkbox"> Very Good (4+)</label>
+        <label><input type="checkbox"> Good (3+)</label>
+    </aside>
+
+    <!-- HOTEL RESULTS -->
+    <section class="hotel-results">
+
+        {% for hotel in hotels %}
+        <div class="hotel-card-horizontal">
+
+            <img src="{{ hotel.image }}" alt="{{ hotel.name }}">
+
+            <div class="hotel-details">
+                <h3>{{ hotel.name }}</h3>
+                <p class="location">Near {{ hotel.location }}</p>
+                <p class="features">✔ Free Cancellation · ✔ Pay at Hotel</p>
+            </div>
+
+            <div class="hotel-price">
+                <span class="rating">⭐ {{ hotel.rating }}</span>
+                <h4>₹ {{ hotel.price }}</h4>
+                <small>per night</small>
+                <a href="{{ url_for('book_hotel', hotel_name=hotel.name) }}"
+   class="book-btn">
+   Book Now
+</a>
+
+
+        </div>
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}
